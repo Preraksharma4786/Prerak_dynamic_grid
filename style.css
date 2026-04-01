@@ -1,0 +1,46 @@
+:root { --cell-size: 30px; --gap: 2px; }
+* { box-sizing: border-box; }
+body { background: #111; color: #eee; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; }
+.container { max-width: 960px; margin: 0 auto; }
+.controls, .stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
+.controls label { display: inline-flex; align-items: center; gap: 4px; }
+.controls input[type=number] { width: 70px; padding: 2px 6px; border-radius: 4px; border: 1px solid #444; background: #222; color: #fff; }
+.controls button { background: #004cad; color: #fff; border: 0; border-radius: 4px; padding: 6px 10px; cursor: pointer; }
+.controls button:hover { background: #1e6ed4; }
+.grid-container { display: grid; justify-content: center; margin-bottom: 14px; }
+.cell { width: var(--cell-size); height: var(--cell-size); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; border-radius: 2px; border: 1px solid #222; }
+.cell.green { background: #2b8f3a; }
+.cell.blue { background: #3c85d8; animation: pulseBlue 1.6s ease-in-out infinite; }
+.cell.red { background: #d01e1e; }
+.cell.collected { background: #8cc173; color: #111; animation: collectedPop 0.4s ease-out; }
+.cell.player { box-shadow: 0 0 0 2px #fff inset; animation: playerGlow 1.2s ease-in-out infinite; }
+.cell.blink { animation: blinkRed 0.5s ease infinite; }
+@keyframes blinkRed { 0% { background: #fff; } 50% { background: #ff4a4a; } 100% { background: #fff; }
+}
+@keyframes playerGlow { 0% { transform: scale(1); box-shadow: 0 0 0 2px #fff inset; }
+50% { transform: scale(1.05); box-shadow: 0 0 0 3px #fffb; }
+100% { transform: scale(1); box-shadow: 0 0 0 2px #fff inset; }
+}
+@keyframes pulseBlue { 0% { filter: brightness(1); }
+50% { filter: brightness(1.2); }
+100% { filter: brightness(1); }
+}
+@keyframes collectedPop { 0% { transform: scale(0.95); }
+100% { transform: scale(1); }
+}
+.legend { display: flex; gap: 18px; flex-wrap: wrap; }
+.legend-cell { width: 20px; height: 20px; border: 1px solid #333; }
+.legend-cell.green { background: #2b8f3a; }
+.legend-cell.blue { background: #3c85d8; }
+.legend-cell.red { background: #d01e1e; }
+.legend-cell.player { background: #000; box-shadow: 0 0 0 2px #fff inset; }
+.legend-cell.collected { background: #8cc173; }
+.message { margin-left: auto; padding: 6px 10px; border-radius: 4px; font-weight: 700; transition: transform 0.2s ease; }
+.message.win { color: #0f0; animation: messagePulse 1s ease-in-out infinite; }
+.message.lose { color: #ff6c6c; animation: messagePulse 1s ease-in-out infinite; }
+.message.transition { color: #ffeb3b; animation: messagePulse 1s ease-in-out infinite; }
+@keyframes messagePulse { 0% { transform: scale(1); }
+50% { transform: scale(1.05); }
+100% { transform: scale(1); }
+}
+@media (max-width: 760px) { .cell { width: var(--cell-size); height: var(--cell-size); } }

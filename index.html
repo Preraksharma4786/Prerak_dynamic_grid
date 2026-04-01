@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dynamic Pattern Grid Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Grid Pattern Game</h1>
+    <div class="controls">
+      <label>Rows <input type="number" id="rowsInput" min="10" value="16"></label>
+      <label>Columns <input type="number" id="colsInput" min="10" value="10"></label>
+      <button id="buildBtn">Build Grid</button>
+      <button id="startBtn">Start Game</button>
+      <button id="patternBtn">Switch Pattern</button>
+      <button id="animateBtn">Animate Grow</button>
+      <span>Pattern: <strong id="patternLabel">Pattern 1</strong></span>
+    </div>
+
+    <div class="stats">
+      <span>Lives: <strong id="livesDisplay">5</strong></span>
+      <span>Timer: <strong id="timerDisplay">30</strong>s</span>
+      <span>Score: <strong id="scoreDisplay">0</strong></span>
+      <span>Round: <strong id="roundDisplay">1</strong></span>
+      <span id="message" class="message"></span>
+    </div>
+
+    <div id="gridContainer" class="grid-container"></div>
+
+    <div class="legend">
+      <div><span class="cell legend-cell blue"></span>Blue (Points)</div>
+      <div><span class="cell legend-cell red"></span>Red (Danger)</div>
+      <div><span class="cell legend-cell green"></span>Green (Safe)</div>
+      <div><span class="cell legend-cell player"></span>Player</div>
+      <div><span class="cell legend-cell collected"></span>Collected</div>
+    </div>
+
+    <p>Use Arrow keys to move player. Collect all blue tiles in 30 seconds.</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
